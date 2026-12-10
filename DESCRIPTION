@@ -1,6 +1,6 @@
 Package: geyser
 Title: Gene Expression displaYer of SummarizedExperiment in R
-Version: 1.5.2
+Version: 1.7.1
 Authors@R:
     person(given = "David",
            family = "McGaughey",
@@ -38,11 +38,13 @@ Imports:
     yaml
 Suggests:
     airway,
+    Biobase,
     knitr,
     DESeq2,
+    GEOquery,
     rmarkdown,
     stringr,
-    testthat (>= 3.0.0)
+    testthat (>= 3.1.7)
 Config/testthat/edition: 3
 VignetteBuilder: knitr
 SystemRequirements: pandoc (>= 2.8) - https://pandoc.org

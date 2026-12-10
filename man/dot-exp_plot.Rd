@@ -6,38 +6,7 @@
 \usage{
 .exp_plot(input, rse, data_source_name)
 }
-\arguments{
-\item{input}{From ui.R}
-
-\item{rse}{The rse object}
-
-\item{data_source_name}{The name of the loaded dataset for the caption}
-}
-\value{
-Returns a list with the $plot slot holding ggplot object and $grouping_length contains
-the number of features to scale the plot
-}
 \description{
-draws the expression box plot
-}
-\details{
-Makes the box plot for the geyser Shiny app
-}
-\examples{
-
-load(system.file('extdata/tiny_rse.Rdata', package = 'geyser'))
-input <- list()
-input$feature_col <- "row names"
-input$features <- c("TYRP1 (ENSG00000107165.12)","OPN1LW (ENSG00000102076.9)")
-input$groupings <- c('disease')
-input$slot <- 'counts'
-input$expression_scale <- TRUE
-input$color_by <- 'tissue'
-input$color_palette <- 'polychrome'
-input$show_points <- TRUE
-geyser:::.exp_plot(input, tiny_rse, "tiny_rse.Rdata")$plot 
-}
-\author{
-David McGaughey
+Internal Shiny wrapper around geyser_boxplot
 }
 \keyword{internal}

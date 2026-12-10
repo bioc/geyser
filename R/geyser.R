@@ -134,6 +134,7 @@ geyser <- function(rse = NULL,
                         ),
                         selected = "okabe"),
             selectizeInput("label_by", "Label Points by:", choices = NULL, multiple = FALSE),
+            numericInput("point_size", "Point Size:", value = 1.5, min = 0.1, step = 0.5),
             layout_column_wrap(width = 0.5, 
                                checkboxInput("expression_scale", label = 'log2(expression)', value = TRUE),
                                checkboxInput("show_points", label = "Plot individual points", value = TRUE)

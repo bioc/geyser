@@ -1,3 +1,11 @@
+# geyser 1.7.1
+
+Refactored geyser to add boxplot plotting directly from the R command line. Can also adjust point size.
+
+`geo_to_se` function to pull NCBI's new gene counts directly in as a SummarizedExperiment object.
+
+
+
 # geyser 1.5.2
 
 Updated the assay pull to first coerce to matrix to handle hdf5 backed SummarizedExperiment input.

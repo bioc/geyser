@@ -9,7 +9,10 @@ Solves the problem of  "uh, here is a bunch of RNAseq data and I just want to qu
 ## Install
 ```
 # if needed: install.packages('remotes') 
+# latest version
 remotes::install_github("davemcg/geyser")
+# bioconductor / stable
+BiocManager::install("geyser")
 ```
 
 ## Quick Start
@@ -31,24 +34,11 @@ geyser(tiny_rse,'Test RSE')
   - Custom plot height
   - Can select which rowData slot to plot with (e.g. for RSE with ensembl or gene symbols)
     
-## Use [recount3](https://www.bioconductor.org/packages/devel/bioc/vignettes/recount3/inst/doc/recount3-quickstart.html) to make a SE object
+## Version 1.6 Update: Use [NCBI RNA-Seq Gene Feature Counts](https://ncbiinsights.ncbi.nlm.nih.gov/2026/10/15/rna-seq-gene-feature-counts/) to make a SE object
 ```
-library(recount3)
 library(geyser)
-library(dplyr)
-human_projects <- available_projects()
-proj_info <- subset(
-  human_projects,
-  project == "SRP107937" & project_type == "data_sources"
-)
-rse_SRP107937 <- create_rse(proj_info)
-assay(rse_SRP107937, "counts") <- transform_counts(rse_SRP107937)
-# first tweak that glues the gene name onto the gene id in the row names
-rownames(rse_SRP107937) <- paste0(rowData(rse_SRP107937)$gene_name, ' (', row.names(rse_SRP107937), ')')
-# creates two new metadataa fields 
-colData(rse_SRP107937)$tissue <- colData(rse_SRP107937)$sra.sample_title %>% stringr::str_extract(.,'PRC|PR')
-colData(rse_SRP107937)$disease <- colData(rse_SRP107937)$sra.sample_title %>% stringr::str_extract(.,'AMD|Normal')
-geyser::geyser(rse_SRP107937, " geyser: SRP107937")
+GSE99248 <- geo_to_se("GSE99248", assays = "TPM")
+geyser::geyser(GSE99248, "NCBI-geyser: GSE99248")
 ```
 
 ## R Pseudocode to turn your count matrix and metadata into a SE object
@@ -97,6 +87,34 @@ S4Vectors::metadata(rse)$geyser_config <- default_geyser_config
 
 # 3. Save the ready-to-use object
 saveRDS(rse, "geyser_ready_dataset.rds")
+```
+
+## Version 1.6.0 Change
+
+Now you can directly make "geyser style" boxplots from the command line
+
+```
+# using the same `GSE99248` created above
+library(ggplot2)
+res <- geyser::geyser_boxplot(
+    rse = GSE99248,
+    features = c("ABCA4"),
+    groupings = c("tissue","eye_histological_phenotype"),
+    slot = "TPM",
+    feature_col = "Symbol",
+    color_by = "sex",
+    color_palette = "okabe",
+    expression_scale = TRUE,
+    show_points = TRUE,
+    data_source_name = "NCBI, Kim ... Haider, Sci Rep 2018"
+)
+
+res$plot
+# flip axes and other tweaks
+res$plot + 
+  coord_flip() + 
+  theme(axis.text.x = element_text(angle = 90, hjust = 1, vjust = 0.5),
+  legend.position = "none")
 ```
 
 ## Related tools
